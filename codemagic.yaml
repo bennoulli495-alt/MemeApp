@@ -1,0 +1,16 @@
+workflows:
+  kotlin-soundboard-debug:
+    name: Kotlin Soundboard Debug APK
+    max_build_duration: 60
+    environment:
+      java: 17
+      vars:
+        PACKAGE_NAME: "com.example.myapp"
+    scripts:
+      - name: Make gradlew executable and build Debug APK
+        script: |
+          chmod +x gradlew
+          ./gradlew assembleDebug
+    artifacts:
+      - app/build/outputs/apk/debug/**/*.apk
+
